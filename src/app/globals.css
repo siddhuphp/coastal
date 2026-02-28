@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* ============================================
+   TAILWIND v4 THEME — All design tokens
+   ============================================ */
+@theme {
+  /* Fonts */
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Gold palette */
+  --color-gold-50: #FDF9EC;
+  --color-gold-100: #FBF2D4;
+  --color-gold-200: #F6E4A3;
+  --color-gold-300: #F0D06E;
+  --color-gold-400: #E8BA42;
+  --color-gold-500: #C9A84C;
+  --color-gold-600: #A8882E;
+  --color-gold-700: #856719;
+  --color-gold-800: #614B0F;
+  --color-gold-900: #3D2F08;
+
+  /* Earth palette */
+  --color-earth-50: #F6F4EF;
+  --color-earth-100: #EDE9DF;
+  --color-earth-200: #D9D0BC;
+  --color-earth-300: #C2B596;
+  --color-earth-400: #A89870;
+  --color-earth-500: #8B7A52;
+  --color-earth-600: #6E5F3D;
+  --color-earth-700: #52462A;
+  --color-earth-800: #362E19;
+  --color-earth-900: #1C1709;
+
+  /* Semantic colours */
+  --color-dark: #0D0D0D;
+  --color-cream: #FAFAF7;
+
+  /* Shadows */
+  --shadow-gold: 0 4px 30px rgba(201, 168, 76, 0.25);
+  --shadow-gold-lg: 0 8px 40px rgba(201, 168, 76, 0.4);
+  --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.6s ease-out;
+  --animate-slide-up: slideUp 0.6s ease-out;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+@variant dark (&:where(.dark, .dark *));
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  :root {
+    --background: #FAFAF7;
+    --foreground: #1A1A1A;
+    --border: #E5E1D8;
+  }
+
+  .dark {
+    --background: #0D0D0D;
+    --foreground: #F5F0E8;
+    --border: #2A2A2A;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", Georgia, serif;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.3);
+    color: #1A1A1A;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+@layer utilities {
+
+  /* Gold gradient text */
+  .gold-text {
+    background: linear-gradient(135deg, #C9A84C, #F0D06E, #C9A84C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold gradient background */
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #C9A84C 0%, #F0D06E 50%, #C9A84C 100%);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Shadows */
+  .shadow-gold {
+    box-shadow: 0 4px 30px rgba(201, 168, 76, 0.25);
+  }
+
+  .shadow-gold-lg {
+    box-shadow: 0 8px 40px rgba(201, 168, 76, 0.4);
+  }
+
+  .shadow-luxury {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Section padding — with scroll-margin-top for sticky nav */
+  .section-padding {
+    padding: 5rem 1.5rem;
+    scroll-margin-top: 80px;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding: 7rem 2rem;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Semantic bg/text */
+  .bg-cream {
+    background-color: #FAFAF7;
+  }
+
+  .bg-dark {
+    background-color: #0D0D0D;
+  }
+
+  .text-dark {
+    color: #0D0D0D;
+  }
+
+  .text-cream {
+    color: #FAFAF7;
+  }
+
+  .dark .bg-cream {
+    background-color: #0D0D0D;
+  }
+
+  .dark .text-dark {
+    color: #F5F0E8;
+  }
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F0D06E;
+}
